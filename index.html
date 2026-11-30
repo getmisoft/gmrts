@@ -3,19 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contrôlez votre maison en un clic</title>
-<meta name="description" content="Un petit boîtier connecté pour commander volets, prises et lumières depuis votre téléphone.">
+<title>Pilotez votre maison depuis votre téléphone</title>
+<meta name="description" content="Une application mobile pour piloter volets roulants (Somfy RTS et autres marques), prises et lampes Chacon DiO 1.0.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--plaster:#ece6dc;--ink:#1b1c1f;--muted:#5d5a54;--led:#2f6bff;--wa:#25d366}
 *{box-sizing:border-box;margin:0}
 body{font:400 18px/1.6 Figtree,system-ui,sans-serif;background:var(--plaster);color:var(--ink)}
 h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.08}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--led);outline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 header{padding:20px 0}
 header .wrap{display:flex;justify-content:space-between;align-items:center}
 .brand{font:700 20px "Bricolage Grotesque",sans-serif}
 .btn{display:inline-block;background:var(--wa);color:#08301a;font-weight:500;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:18px}
+.btn:hover{background:#1fb558}
+.btn.dl{background:var(--ink);color:#f4f1ec}
+.btn.dl:hover{background:#34363b}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
 .hero{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding:40px 0 72px}
 .hero h1{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.02em}
 .hero p{margin:22px 0 32px;max-width:46ch;color:var(--muted);font-size:20px}
@@ -33,20 +38,32 @@ footer{padding:24px 0;color:var(--muted);font-size:15px;text-align:center}
 </head>
 <body>
 <header><div class="wrap"><span class="brand">Votre marque</span><a class="btn" href="#contact">Commander</a></div></header>
+
 <main>
 <section class="wrap hero">
 <div>
-<h1>Contrôlez votre maison en un clic.</h1>
-<p>Un petit boîtier connecté qui commande vos volets, vos prises et vos lumières depuis votre téléphone.</p>
+<h1>Pilotez votre maison en un clic.</h1>
+<p>Une application mobile pour commander vos volets roulants, vos prises et vos lampes, depuis votre téléphone.</p>
+<div class="actions">
+<a class="btn dl" href="https://github.com/getmisoft/gmrts/releases/latest/download/gmrts.apk">Télécharger l'application</a>
 <a class="btn" href="https://wa.me/212656898517?text=Bonjour%2C%20je%20souhaite%20commander%20votre%20produit.">Commander sur WhatsApp</a>
+</div>
 </div>
 <video src="GMRTS_whatsapp.mp4" autoplay muted loop playsinline preload="metadata"></video>
 </section>
+
 <section class="wrap feats">
-<div><h3>Les volets</h3><p>Ouvrez et fermez vos volets sans vous lever, à n'importe quelle heure.</p></div>
-<div><h3>Les prises</h3><p>Allumez ou coupez un appareil à distance, même quand vous êtes sorti.</p></div>
-<div><h3>Les lumières</h3><p>Réglez l'éclairage de chaque pièce depuis votre canapé.</p></div>
+<div><h3>Volets roulants</h3><p>Compatible avec plusieurs marques, dont Somfy RTS. Ouvrez, fermez ou arrêtez vos volets depuis l'application.</p></div>
+<div><h3>Prises et lampes</h3><p>Compatible avec Chacon DiO 1.0, la marque belge. Allumez et éteignez vos prises et vos lampes d'un geste.</p></div>
+<div><h3>Une seule application</h3><p>Tous vos équipements sont réunis dans une application mobile, sans changer d'appareil.</p></div>
 </section>
+
+<section class="wrap feats" id="telecharger" style="grid-template-columns:1fr;gap:12px">
+<h2 style="font-size:32px">Installer l'application sur Android</h2>
+<p>1. Appuyez sur « Télécharger l'application » et ouvrez le fichier gmrts.apk.<br>2. Si Android le demande, autorisez l'installation depuis ce navigateur.<br>3. Ouvrez l'application et ajoutez vos volets, prises et lampes.</p>
+<div><a class="btn dl" href="https://github.com/getmisoft/gmrts/releases/latest/download/gmrts.apk">Télécharger l'application</a></div>
+</section>
+
 <section class="contact" id="contact">
 <div class="wrap">
 <h2>Une question ? Écrivez-nous.</h2>
@@ -56,6 +73,8 @@ footer{padding:24px 0;color:var(--muted);font-size:15px;text-align:center}
 </div>
 </section>
 </main>
-<footer>© 2026 Votre marque</footer>
+
+<footer>© 2026 Votre marque. Somfy et Chacon sont des marques de leurs propriétaires respectifs. Ce produit n'est pas affilié à ces marques.</footer>
+
 </body>
 </html>
