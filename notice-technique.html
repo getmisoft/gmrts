@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notice technique GetMisoft</title>
+<meta name="description" content="Notice d'utilisation et de programmation de la box GetMisoft RTS / DiO et de l'application GM RTS.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ece6dc;--ink:#1b1c1f;--muted:#5d5a54;--card:#f7f4ee;--line:#d6cebf;--g:#2ea078;--g2:#e3f3ec;--warn:#fff3dc;--warnl:#e8b44c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font:400 17px/1.65 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.15}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:18px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header img{display:block;height:60px;width:auto}
+.back{color:var(--ink);font-weight:500;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:9px 20px;font-size:16px}
+.back:hover{background:var(--ink);color:#f4f1ec}
+.top{padding:40px 0 28px}
+.top h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.02em;margin-bottom:12px}
+.top p{color:var(--muted);max-width:62ch}
+.tag{display:inline-block;background:var(--g2);color:#14664a;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:40px;padding-bottom:64px;align-items:start}
+nav{position:sticky;top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+nav b{display:block;font:700 15px "Bricolage Grotesque",sans-serif;margin-bottom:8px}
+nav a{display:block;padding:5px 8px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{background:var(--g2);color:#14664a}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;margin-bottom:20px}
+section h2{font-size:28px;margin-bottom:14px;display:flex;gap:12px;align-items:center}
+section h2 i{font:700 15px "Bricolage Grotesque",sans-serif;font-style:normal;background:var(--g);color:#fff;border-radius:50%;min-width:34px;height:34px;display:grid;place-items:center}
+h3{font-size:20px;margin:22px 0 8px}
+p,ul,ol{margin-bottom:12px}
+ul,ol{padding-left:22px}
+li{margin-bottom:5px}
+li::marker{color:var(--g);font-weight:600}
+.note,.warn{border-radius:12px;padding:14px 18px;margin:14px 0;border-left:5px solid var(--g);background:var(--g2)}
+.warn{border-color:var(--warnl);background:var(--warn)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#ebe5d9;font-weight:600}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:14.5px}
+code{background:#ebe5d9;padding:1px 6px;border-radius:5px}
+pre{background:var(--ink);color:#e8e4da;padding:16px;border-radius:12px;overflow-x:auto;margin:12px 0}
+footer{padding:24px 0 40px;color:var(--muted);font-size:15px;text-align:center}
+@media(max-width:860px){.layout{grid-template-columns:1fr}nav{position:static}section{padding:22px 18px}header img{height:48px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html"><img src="logo_complet.png" alt="GetMisoft"></a><a class="back" href="notice.html">← Notice d'utilisation</a></div></header>
+
+<div class="wrap top">
+<span class="tag">Pour l'installateur · édition du 3 décembre 2026</span>
+<h1>Notice technique et programmation</h1>
+<p>Box GetMisoft RTS / DiO (Wemos ESP8266) et application mobile GM RTS. Pour les utilisateurs et pour les personnes qui installent ou mettent à jour le firmware.</p>
+</div>
+
+<div class="wrap layout">
+<nav><b>Sommaire</b>
+<a href="#s1">1. Présentation</a><a href="#s2">2. Mise en service</a><a href="#s3">3. Télécommandes</a><a href="#s4">4. État et voyant</a><a href="#s5">5. Réseau GetMisoft</a><a href="#s6">6. Partage</a><a href="#s7">7. Appairage</a><a href="#s8">8. Firmware</a><a href="#s9">9. Dépannage</a><a href="#s10">10. Sécurité</a></nav>
+
+<main>
+<div class="warn" style="margin-top:0"><b>Important.</b> Les télécommandes de l'application sont des commandes logicielles. Ajouter une carte dans l'application ne programme pas automatiquement un moteur ou une prise radio : l'équipement doit aussi être déclaré dans le firmware, puis appairé selon son protocole.</div>
+
+<section id="s1"><h2><i>1</i>Présentation</h2>
+<p>La box reçoit des commandes par Internet (MQTT), puis les émet par radio 433 MHz vers les équipements configurés.</p>
+<ul><li><b>Somfy RTS</b> : volets, en 433,42 MHz.</li><li><b>Chacon DiO 1.0</b> : marche/arrêt, en 433,92 MHz.</li><li><b>Wemos ESP8266</b> : se connecte au Wi-Fi 2,4 GHz de la maison.</li><li><b>Application GM RTS</b> : garde sur le téléphone l'identifiant de la box et les cartes de télécommande.</li></ul>
+<p>Le téléphone et la box n'ont pas besoin d'être sur le même Wi-Fi, mais ils doivent joindre le service MQTT : une connexion Internet est normalement nécessaire.</p></section>
+
+<section id="s2"><h2><i>2</i>Première mise en service</h2>
+<ol><li>Installez l'APK GMRTS et ouvrez l'application. Vérifiez que la box est alimentée et que son émetteur radio est installé.</li>
+<li>Dans <b>Branchez votre box</b>, touchez <b>Suivant</b>. Les paramètres Wi-Fi s'ouvrent : rejoignez le réseau <b>GetMisoft</b>.</li>
+<li>Revenez dans l'application : elle affiche les réseaux détectés par la box. Choisissez votre réseau <b>2,4 GHz</b>, saisissez son mot de passe, puis touchez <b>Enregistrer et se connecter</b>.</li>
+<li>Attendez la confirmation. Quand la box rejoint le routeur, le point d'accès GetMisoft s'éteint et l'application passe à l'écran de scan.</li>
+<li>Scannez le QR code d'identification de la box.</li></ol>
+<div class="note">Aucun réseau trouvé ? Vérifiez que le Wi-Fi 2,4 GHz du routeur est actif, puis touchez <b>Actualiser</b>. Un mot de passe protégé doit faire au moins 8 caractères.</div>
+<p><b>Box déjà configurée ou partage reçu :</b> l'option « Box déjà connectée » du scan passe en mode import des télécommandes partagées. Pour scanner l'identifiant de la box, rebasculez avec <b>Scanner l'identifiant de la box</b>.</p></section>
+
+<section id="s3"><h2><i>3</i>Écran des télécommandes</h2>
+<p>Chaque carte est un équipement enregistré sur le téléphone : <b>Volet</b> (Somfy RTS), <b>Portail</b> et <b>Éclairage</b> (marche/arrêt sur un canal DiO). Le bouton <b>+</b> ajoute une carte : choisissez le type, entrez un nom (par exemple « Volet salon »), puis enregistrez. Le nom sert à repérer la carte, il ne change pas le canal radio, qui doit exister dans le firmware.</p>
+<div class="tw"><table><tr><th>Équipement</th><th>Commandes</th><th>Message MQTT</th></tr>
+<tr><td>Volet Somfy RTS</td><td>Haut, Bas, Arrêt, Prog</td><td><code>u</code> <code>d</code> <code>s</code> <code>p</code></td></tr>
+<tr><td>Portail / DiO</td><td>Ouvrir, Fermer</td><td><code>1</code> <code>0</code></td></tr>
+<tr><td>Éclairage / DiO</td><td>Allumer, Éteindre</td><td><code>1</code> <code>0</code></td></tr></table></div>
+<div class="warn"><b>Prog</b> sert uniquement à l'appairage Somfy. Elle peut modifier l'association radio du moteur : ne l'utilisez que pendant la procédure d'apprentissage.</div>
+<p><b>Renommer ou supprimer :</b> touchez les trois points sur la carte. Supprimer retire la carte du téléphone, sans effacer la configuration du firmware ni l'appairage du moteur.</p>
+<p><b>Groupes :</b> quand plusieurs cartes d'une même catégorie existent, une carte de groupe apparaît (Volets : Haut, Bas, Arrêt ; Portails et Éclairages : Ouvrir/Fermer ou Allumer/Éteindre). Seuls les équipements déclarés dans le groupe du firmware répondent.</p></section>
+
+<section id="s4"><h2><i>4</i>État de la box et voyant</h2>
+<p><b>Icône Wi-Fi de l'application :</b> verte = état <code>online</code> reçu ; barrée/rouge = <code>offline</code> ; grise = état inconnu ou ancien.</p>
+<p><b>Voyant du Wemos</b> (actif-bas) : éteint = Wi-Fi et MQTT connectés ; clignotant = Wi-Fi ou MQTT déconnecté ; deux impulsions = commande MQTT reçue.</p>
+<p>L'icône et le voyant ne mesurent pas la même chose, et une icône verte ne prouve pas qu'un moteur a bougé.</p></section>
+
+<section id="s5"><h2><i>5</i>Paramètres Wi-Fi et réseau GetMisoft</h2>
+<p>L'engrenage propose : <b>Paramètres Wi-Fi</b>, <b>Partager les télécommandes</b> et <b>Importer les télécommandes</b>.</p>
+<p>Le point d'accès <b>GetMisoft</b> sert à la configuration initiale, ou si la box ne rejoint plus son Wi-Fi. Il s'éteint environ une seconde après une connexion réussie : ne pas le voir quand la box est connectée est normal.</p>
+<div class="warn"><b>Limitation actuelle.</b> Pour reconfigurer un Wi-Fi existant, rendez la box incapable de rejoindre l'ancien réseau (par exemple en coupant le routeur), redémarrez-la, et attendez que GetMisoft apparaisse avant de suivre le parcours. Ne laissez pas ce point d'accès ouvert dans un lieu public.</div></section>
+
+<section id="s6"><h2><i>6</i>Partager et importer les télécommandes</h2>
+<ol><li>Sur le téléphone source : <b>Engrenage → Partager les télécommandes</b>, puis confirmez avec l'empreinte ou le code du téléphone.</li>
+<li>Présentez le QR à l'autre téléphone : <b>Engrenage → Importer les télécommandes</b> (ou <b>Box existante</b> au premier scan).</li></ol>
+<p>Les cartes déjà présentes sont conservées et les doublons ignorés. Si le téléphone a déjà un identifiant différent, l'import est refusé pour ne pas mélanger deux box. Le partage copie les cartes, noms et topics, <b>pas</b> le code roulant Somfy (conservé dans l'EEPROM du Wemos) ni les appairages radio.</p>
+<div class="warn">Le QR n'est <b>pas chiffré</b> : toute personne qui le photographie peut l'importer. Ne le partagez qu'avec une personne de confiance.</div></section>
+
+<section id="s7"><h2><i>7</i>Appairage des équipements</h2>
+<h3>Somfy RTS (à faire pour chaque canal)</h3>
+<ol><li>Vérifiez que le volet et son canal existent dans le firmware et dans l'application.</li>
+<li>Placez le moteur en apprentissage avec la télécommande Somfy d'origine, selon la notice du moteur.</li>
+<li>Pendant cette fenêtre, ouvrez la carte du volet et envoyez <b>Prog</b> <u>une seule fois</u>.</li>
+<li>Vérifiez le mouvement ou le signal de confirmation, puis testez Haut, Bas et Arrêt.</li></ol>
+<p>Ne répétez pas Prog au hasard : selon le moteur, elle peut ajouter ou retirer une télécommande de sa mémoire.</p>
+<h3>Chacon DiO 1.0</h3>
+<p>Utilisez le bouton <b>Learn/Prog</b> de la prise, du récepteur ou du portail selon sa notice, puis envoyez une commande depuis la carte. Le canal DiO (émetteur et interrupteur) doit déjà être déclaré dans <code>config.h</code>.</p></section>
+
+<section id="s8"><h2><i>8</i>Programmation et mise à jour du firmware</h2>
+<p><i>Pour l'installateur.</i> Une erreur de configuration peut rendre des canaux inutilisables ou désynchroniser les codes roulants.</p>
+<ul><li>Sketch : <code>code wemos/GetMisoft_RTS/GetMisoft_RTS.ino</code> ; configuration : <code>config.h</code> dans le même dossier.</li>
+<li>Carte : <b>LOLIN(WEMOS) D1 mini</b> (<code>esp8266:esp8266:d1_mini</code>). Bibliothèques : cœur ESP8266, <b>PubSubClient</b>, <b>Ticker_v2</b>.</li>
+<li>Dans Arduino IDE : sélectionnez la carte et le port, compilez, puis téléversez par un câble USB de données.</li></ul>
+<div class="warn"><b>Ne faites pas « Erase Flash » et n'effacez pas l'EEPROM</b> lors d'une mise à jour : les compteurs roulants Somfy y sont conservés. Gardez <code>reset_rolling_codes</code> à <code>false</code>.</div>
+<h3>Déclarer les équipements dans <code>config.h</code></h3>
+<p>Deux listes : <code>remotes[]</code> (Somfy RTS) et <code>dio_remotes[]</code> (DiO 1.0). Chaque canal a son identifiant radio, son topic MQTT et son adresse EEPROM (Somfy) ou son émetteur/interrupteur (DiO). Les topics et l'identifiant de box doivent être identiques, caractère par caractère, dans l'application et le firmware.</p>
+<pre>REMOTE remotes[] = {
+  {0x120004, "IDENTIFIANT_BOX/1", 1, 4, "Volet salon",
+   "IDENTIFIANT_BOX/C_GROUP"}
+};
+DIO_REMOTE dio_remotes[] = {
+  {0x000001, "IDENTIFIANT_BOX/DIO1", 1000, 1,
+   "Portail", "IDENTIFIANT_BOX/D_GROUP", 10}
+};</pre>
+<p>Valeurs illustratives : les valeurs DiO doivent venir de la configuration réelle du récepteur. Pour ajouter un canal Somfy : ID radio unique, topic unique (<code>/2</code>…), adresse EEPROM différente espacée de 4 octets (4, 8, 12…) sans toucher la zone Wi-Fi à partir de 512, puis ajout au groupe voulu.</p>
+<p><b>Numérotation attendue par l'application :</b> DIO1 à DIO4 = Portails (4 max), DIO5 à DIO36 = Éclairages (32 max), topics <code>/1</code> à <code>/20</code> = Volets (20 max).</p>
+<p>Paramètres MQTT : <code>mqtt_server</code>, <code>mqtt_port</code>, <code>mqtt_user</code>, <code>mqtt_password</code>, <code>mqtt_id</code>. Les champs <code>wifi_ssid</code> et <code>wifi_password</code> peuvent rester vides (le Wi-Fi saisi dans l'app est gardé en EEPROM). Émission radio : <code>PORT_TX</code> et <code>PORT_DIO_TX</code> (D1 par défaut). Accusés sur <code>ack_topic</code>, état sur <code>status_topic</code> avec Last Will <code>offline</code>.</p>
+<div class="warn">Les identifiants du routeur et du broker sont des secrets : ne publiez pas <code>config.h</code>.</div></section>
+
+<section id="s9"><h2><i>9</i>Dépannage</h2>
+<div class="tw"><table><tr><th>Symptôme</th><th>Vérifications</th></tr>
+<tr><td>GetMisoft n'apparaît pas</td><td>Si l'icône est verte, la box est déjà connectée. Sinon, vérifiez l'alimentation et redémarrez-la hors de portée de l'ancien routeur.</td></tr>
+<tr><td>Le téléphone ne rejoint pas GetMisoft</td><td>Rejoignez-le dans les paramètres Wi-Fi puis revenez dans l'app. Si « pas d'Internet » s'affiche, restez connecté.</td></tr>
+<tr><td>Aucun réseau listé</td><td>Le routeur doit diffuser en 2,4 GHz (le Wemos ne se connecte pas en 5 GHz seul). Touchez Actualiser.</td></tr>
+<tr><td>Wi-Fi refusé</td><td>Vérifiez le nom, les majuscules et le mot de passe (8 caractères minimum).</td></tr>
+<tr><td>La carte ne fait rien</td><td>Vérifiez l'état MQTT, le topic, le canal dans <code>config.h</code>, l'appairage, l'alimentation du récepteur et le protocole.</td></tr>
+<tr><td>Un volet n'obéit plus après mise à jour</td><td>N'effacez pas l'EEPROM. Réappairez le moteur seulement selon la procédure du fabricant.</td></tr>
+<tr><td>QR illisible ou import refusé</td><td>Augmentez la luminosité et affichez le QR en entier (ou « Scanner depuis une image »). Vérifiez que c'est le QR de partage et non celui d'identification.</td></tr></table></div></section>
+
+<section id="s10"><h2><i>10</i>Sécurité et limites</h2>
+<ul><li>Le QR de partage contient l'identifiant de la box et les topics. Il n'est ni chiffré ni limité dans le temps.</li>
+<li>Le verrouillage du téléphone protège l'affichage du QR, pas une capture ou une photo.</li>
+<li>Les topics MQTT doivent être difficiles à deviner, avec un broker à identifiants uniques, à vérifier avant une installation exposée à Internet.</li>
+<li>Le statut utilise un topic fixe : avec plusieurs box, l'icône peut refléter l'état de l'une d'elles.</li></ul></section>
+</main>
+</div>
+<footer><div class="wrap">© 2026 GetMisoft. Somfy et Chacon sont des marques de leurs propriétaires respectifs. Ce produit n'est pas affilié à ces marques.</div></footer>
+</body>
+</html>

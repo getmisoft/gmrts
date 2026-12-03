@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notice d'utilisation GetMisoft</title>
+<meta name="description" content="Notice d'utilisation et de programmation de la box GetMisoft RTS / DiO et de l'application GM RTS.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ece6dc;--ink:#1b1c1f;--muted:#5d5a54;--card:#f7f4ee;--line:#d6cebf;--g:#2ea078;--g2:#e3f3ec;--warn:#fff3dc;--warnl:#e8b44c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font:400 17px/1.65 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.15}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:18px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header img{display:block;height:60px;width:auto}
+.back{color:var(--ink);font-weight:500;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:9px 20px;font-size:16px}
+.back:hover{background:var(--ink);color:#f4f1ec}
+.top{padding:40px 0 28px}
+.top h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.02em;margin-bottom:12px}
+.top p{color:var(--muted);max-width:62ch}
+.tag{display:inline-block;background:var(--g2);color:#14664a;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:40px;padding-bottom:64px;align-items:start}
+nav{position:sticky;top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+nav b{display:block;font:700 15px "Bricolage Grotesque",sans-serif;margin-bottom:8px}
+nav a{display:block;padding:5px 8px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{background:var(--g2);color:#14664a}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;margin-bottom:20px}
+section h2{font-size:28px;margin-bottom:14px;display:flex;gap:12px;align-items:center}
+section h2 i{font:700 15px "Bricolage Grotesque",sans-serif;font-style:normal;background:var(--g);color:#fff;border-radius:50%;min-width:34px;height:34px;display:grid;place-items:center}
+h3{font-size:20px;margin:22px 0 8px}
+p,ul,ol{margin-bottom:12px}
+ul,ol{padding-left:22px}
+li{margin-bottom:5px}
+li::marker{color:var(--g);font-weight:600}
+.note,.warn{border-radius:12px;padding:14px 18px;margin:14px 0;border-left:5px solid var(--g);background:var(--g2)}
+.warn{border-color:var(--warnl);background:var(--warn)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#ebe5d9;font-weight:600}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:14.5px}
+code{background:#ebe5d9;padding:1px 6px;border-radius:5px}
+pre{background:var(--ink);color:#e8e4da;padding:16px;border-radius:12px;overflow-x:auto;margin:12px 0}
+footer{padding:24px 0 40px;color:var(--muted);font-size:15px;text-align:center}
+@media(max-width:860px){.layout{grid-template-columns:1fr}nav{position:static}section{padding:22px 18px}header img{height:48px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html"><img src="logo_complet.png" alt="GetMisoft"></a><a class="back" href="index.html">← Retour au site</a></div></header>
+
+<div class="wrap top">
+<span class="tag">Notice d'utilisation</span>
+<h1>Box GMRTS, application et télécommandes</h1>
+<p>Mise en service, utilisation quotidienne et partage des télécommandes. Pour la programmation du firmware, consultez la <a href="notice-technique.html">notice technique</a>.</p>
+</div>
+
+<div class="wrap layout">
+<nav><b>Sommaire</b>
+<a href="#s1">1. Les éléments</a><a href="#s2">2. Mise en service</a><a href="#s3">3. Télécommandes</a><a href="#s4">4. État de la box</a><a href="#s5">5. Options et Wi-Fi</a><a href="#s6">6. Partage</a><a href="#s7">7. Dépannage</a><a href="#s8">8. Sécurité</a></nav>
+
+<main>
+<section id="s1"><h2><i>1</i>Les éléments du système</h2>
+<h3>La box GMRTS</h3>
+<p>Elle se connecte au Wi-Fi de la maison et commande les équipements compatibles depuis l'application. Elle doit être alimentée et connectée au Wi-Fi pour être utilisée.</p>
+<h3>L'application GMRTS</h3>
+<p>Installée sur le téléphone, elle connecte la box au Wi-Fi, affiche son état, ajoute des télécommandes et les partage avec un autre téléphone.</p>
+<h3>Les télécommandes</h3>
+<p>Chaque télécommande est une carte enregistrée sur le téléphone, qui pilote un équipement compatible associé à la box.</p>
+<div class="note">Ajouter une carte ne configure pas à lui seul un nouvel équipement.</div></section>
+
+<section id="s2"><h2><i>2</i>Première mise en service</h2>
+<h3>Installer et ouvrir l'application</h3>
+<ol><li>Installez l'application GMRTS.</li><li>Ouvrez-la. Si aucun identifiant de box n'est enregistré, elle propose d'en connecter une.</li><li>Vérifiez que la box est alimentée.</li></ol>
+<h3>Connecter la box au Wi-Fi</h3>
+<ol><li>Sur la page d'accueil, touchez <b>Suivant</b>.</li>
+<li>Dans les paramètres Wi-Fi du téléphone, rejoignez le réseau <b>GetMisoft</b>.</li>
+<li>Revenez dans l'application : la liste des réseaux disponibles s'affiche.</li>
+<li>Choisissez votre réseau <b>2,4 GHz</b>, saisissez son mot de passe, puis touchez <b>Enregistrer et se connecter</b>.</li>
+<li>Attendez la confirmation. Quand la box rejoint le réseau, le point d'accès GetMisoft se désactive.</li>
+<li>Scannez le QR code d'identification de la box pour l'associer à l'application.</li></ol>
+<div class="note">Aucun réseau ? Vérifiez que le Wi-Fi 2,4 GHz du routeur est actif, puis touchez <b>Actualiser</b>. Si le téléphone indique que GetMisoft n'a pas accès à Internet, restez connecté à ce réseau le temps de terminer la configuration.</div>
+<h3>Utiliser une box déjà configurée</h3>
+<p>Sur l'écran de scan, touchez <b>Box déjà connectée</b> pour scanner des télécommandes partagées. Pour scanner l'identifiant d'une box, sélectionnez <b>Scanner l'identifiant de la box</b>.</p></section>
+
+<section id="s3"><h2><i>3</i>Utiliser les télécommandes</h2>
+<p>Les télécommandes s'affichent sous forme de cartes :</p>
+<ul><li><b>Volet</b> : Haut, Bas, Arrêt et Prog.</li><li><b>Portail</b> : Ouvrir et Fermer.</li><li><b>Éclairage</b> : Allumer et Éteindre.</li></ul>
+<p>Touchez une carte pour afficher ses commandes. Pour en ajouter une, touchez <b>+</b>, choisissez son type, saisissez son nom puis enregistrez. L'application propose jusqu'à <b>4 portails, 32 éclairages et 20 volets</b> par téléphone.</p>
+<h3>Renommer ou supprimer une carte</h3>
+<p>Touchez les trois points de la carte, puis <b>Modifier</b> ou <b>Supprimer</b>. Supprimer retire la carte de ce téléphone, sans supprimer l'équipement de la box.</p>
+<h3>Commandes de groupe</h3>
+<p>Quand plusieurs cartes d'une même catégorie existent, l'application peut proposer une commande de groupe : <b>Volets</b> (Haut, Bas, Arrêt), <b>Portails</b> (Ouvrir, Fermer) ou <b>Éclairages</b> (Allumer, Éteindre). Elle agit sur les équipements associés à cette fonction.</p>
+<h3>La commande Prog d'un volet</h3>
+<div class="warn"><b>Prog</b> sert pendant l'association d'un volet. Elle peut modifier l'association de l'équipement : utilisez-la uniquement en suivant la procédure du fabricant.</div></section>
+
+<section id="s4"><h2><i>4</i>État de la box dans l'application</h2>
+<p>L'icône en haut de l'écran indique le dernier état reçu :</p>
+<ul><li><b>Verte</b> : la box est indiquée comme connectée.</li><li><b>Rouge ou barrée</b> : la box est indiquée comme déconnectée.</li><li><b>Grise</b> : pas d'état récent ou reconnu.</li></ul>
+<p>Cet indicateur donne l'état de connexion signalé par la box. Il ne garantit pas qu'un équipement précis a reçu ou exécuté une commande.</p></section>
+
+<section id="s5"><h2><i>5</i>Options de l'application et Wi-Fi</h2>
+<p>Touchez l'engrenage (<b>Paramètres</b>) pour accéder aux options :</p>
+<ul><li><b>Paramètres Wi-Fi</b> : ouvre la configuration Wi-Fi.</li><li><b>Partager les télécommandes</b> : affiche le QR après authentification du téléphone.</li><li><b>Importer les télécommandes</b> : ouvre le scanner pour lire un QR partagé.</li></ul>
+<p>Le réseau <b>GetMisoft</b> sert à configurer la box et se désactive une fois la box connectée : il est donc normal de ne plus le voir.</p>
+<div class="warn">Pour changer le Wi-Fi enregistré alors que GetMisoft n'est pas disponible, la box doit pouvoir afficher à nouveau son point d'accès de configuration. Le parcours <b>Paramètres Wi-Fi</b> ne le force pas à lui seul.</div></section>
+
+<section id="s6"><h2><i>6</i>Partager et importer des télécommandes</h2>
+<p>Le QR permet de retrouver sur l'autre téléphone les cartes enregistrées dans l'application.</p>
+<h3>Partager</h3>
+<ol><li>Sur le téléphone source : <b>Paramètres → Partager les télécommandes</b>.</li><li>Confirmez avec l'empreinte ou le code de verrouillage.</li><li>Affichez le QR et faites-le scanner par l'autre téléphone.</li></ol>
+<div class="warn">Le QR n'est <b>pas chiffré</b> : une personne qui le photographie peut lire et importer les informations. Partagez-le uniquement avec une personne de confiance.</div>
+<h3>Importer</h3>
+<p>Sur le téléphone destinataire : <b>Paramètres → Importer les télécommandes</b>, ou <b>Box déjà connectée</b> sur le premier écran de scan, puis scannez le QR.</p>
+<ul><li>Les cartes déjà présentes sont conservées et les doublons ignorés.</li><li>Si le téléphone n'est associé à aucune box, l'identifiant du QR est enregistré.</li><li>S'il est déjà associé à une autre box, l'import est refusé.</li></ul></section>
+
+<section id="s7"><h2><i>7</i>Dépannage</h2>
+<div class="tw"><table><tr><th>Problème</th><th>Que faire</th></tr>
+<tr><td>GetMisoft n'apparaît pas</td><td>La box est peut-être déjà connectée. Vérifiez son alimentation et attendez que son point d'accès soit disponible.</td></tr>
+<tr><td>Le téléphone ne reste pas connecté à GetMisoft</td><td>Dans les paramètres Wi-Fi, choisissez de rester connecté même sans Internet, puis revenez dans l'application.</td></tr>
+<tr><td>Aucun réseau domestique listé</td><td>Vérifiez que le routeur diffuse un Wi-Fi 2,4 GHz, puis touchez <b>Actualiser</b>.</td></tr>
+<tr><td>Mot de passe Wi-Fi refusé</td><td>Vérifiez le nom du réseau et le mot de passe (8 caractères minimum pour un réseau protégé).</td></tr>
+<tr><td>Une carte s'affiche mais l'équipement ne réagit pas</td><td>Vérifiez que la box est connectée, que la carte correspond au bon équipement et que celui-ci est associé à la box.</td></tr>
+<tr><td>Le QR de partage ne se lit pas</td><td>Augmentez la luminosité, affichez le QR en entier, nettoyez l'objectif, ou utilisez <b>Scanner depuis une image</b> avec une capture complète.</td></tr>
+<tr><td>L'import refuse le QR</td><td>Vérifiez qu'il s'agit du QR de partage des télécommandes. L'import est bloqué si le téléphone est déjà associé à une autre box.</td></tr></table></div></section>
+
+<section id="s8"><h2><i>8</i>Confidentialité et sécurité</h2>
+<ul><li>Le QR de partage contient les informations des cartes et l'identifiant de la box. Il n'est ni chiffré ni limité dans le temps.</li>
+<li>L'authentification du téléphone protège l'affichage du QR, mais pas une photo ou une capture faite après.</li>
+<li>Ne partagez le QR qu'avec les personnes autorisées à utiliser ces télécommandes.</li></ul></section>
+</main>
+</div>
+<footer><div class="wrap">© 2026 GetMisoft. Somfy et Chacon sont des marques de leurs propriétaires respectifs. Ce produit n'est pas affilié à ces marques.</div></footer>
+</body>
+</html>
