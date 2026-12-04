@@ -1,90 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GetMisoft</title>
-<meta name="description" content="Une application mobile pour piloter volets roulants (Somfy RTS et autres marques), prises et lampes Chacon DiO 1.0.">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--plaster:#ece6dc;--ink:#1b1c1f;--muted:#5d5a54;--led:#2f6bff;--wa:#25d366}
-*{box-sizing:border-box;margin:0}
-body{font:400 18px/1.6 Figtree,system-ui,sans-serif;background:var(--plaster);color:var(--ink)}
-h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.08}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--led);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{padding:20px 0}
-header .wrap{display:flex;justify-content:space-between;align-items:center}
-.brand{display:block;line-height:0}
-.brand img{display:block;height:76px;width:auto}
-.btn{display:inline-block;background:var(--wa);color:#08301a;font-weight:500;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:18px}
-.btn:hover{background:#1fb558}
-.btn.dl{background:var(--ink);color:#f4f1ec}
-.btn.dl:hover{background:#34363b}
-.actions{display:flex;flex-wrap:wrap;gap:14px}
-.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding:100px 0 72px}
-.hero h1{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.02em}
-.hero p{margin:22px 0 32px;max-width:46ch;color:var(--muted);font-size:20px}
-.hero video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#d8d1c5;display:block}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:56px 0;border-top:1px solid #c9c1b3}
-.feats h3{font-size:26px;margin-bottom:10px}
-.feats p{color:var(--muted)}
-.contact{background:var(--ink);color:#f4f1ec;padding:72px 0;text-align:center}
-.contact h2{font-size:clamp(30px,4.5vw,48px);margin-bottom:14px}
-.contact p{margin:0 auto 30px;max-width:44ch;color:#bdb8ae}
-.contact small{display:block;margin-top:22px;color:#bdb8ae}
-footer{padding:24px 0;color:var(--muted);font-size:15px;text-align:center}
-@media(max-width:800px){.hero{grid-template-columns:1fr;gap:32px;padding-top:56px}.feats{grid-template-columns:1fr;gap:28px}.brand img{height:58px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111d">
+  <title>GetMisoft — Votre maison, simplement connectée</title>
+  <meta name="description" content="Découvrez GMRTS : une box et une application mobile pour piloter vos volets roulants, portails, prises et éclairages compatibles.">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#08111d;--bg2:#0d1a2a;--panel:#112238;--panel2:#142a42;--text:#f4f8fc;--muted:#a9bacb;--line:rgba(180,205,230,.14);--blue:#62a9ff;--mint:#55e0b0;--white:#fff;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 "DM Sans",sans-serif}a{color:inherit}img,video{max-width:100%}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+    .container{width:min(var(--max),calc(100% - 48px));margin-inline:auto}.site-header{position:sticky;top:0;z-index:20;background:rgba(8,17,29,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:7px 13px;border-radius:13px;min-width:218px;min-height:66px;box-shadow:0 5px 22px rgba(0,0,0,.22)}.brand img{display:block;width:auto;height:51px;max-width:220px;object-fit:contain}.nav-links{display:flex;align-items:center;gap:30px}.nav-links a{text-decoration:none;color:#c2d0df;font-size:14px;font-weight:600;transition:color .2s}.nav-links a:hover{color:var(--mint)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;border-radius:12px;padding:14px 21px;transition:transform .2s,background .2s,border-color .2s}.nav-cta,.btn-primary{background:#55e0b0;color:#041b14;border:1px solid #8cf0c9;box-shadow:0 0 0 3px rgba(85,224,176,.13),0 9px 28px rgba(0,0,0,.28);font-size:14px}.nav-cta{padding:14px 23px;min-width:164px;min-height:50px;white-space:nowrap;font-size:15px}.nav-cta:hover{background:#83f0ca;box-shadow:0 0 0 4px rgba(85,224,176,.2),0 12px 30px rgba(0,0,0,.32)}.nav-cta:hover,.btn:hover{transform:translateY(-2px)}.menu-toggle{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:20px}
+    .hero{position:relative;overflow:hidden;padding:92px 0 86px;background:radial-gradient(ellipse at 78% 22%,rgba(48,117,190,.22),transparent 38%),radial-gradient(ellipse at 8% 90%,rgba(52,195,151,.10),transparent 36%)}.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:62px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:1px;background:var(--mint)}h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(42px,5.5vw,68px);font-weight:800;margin:20px 0 22px}h1 span{background:linear-gradient(100deg,var(--mint),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{font-size:18px;color:var(--muted);max-width:540px;margin:0 0 30px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}.hero-actions .btn{flex:1 1 230px;max-width:290px;min-height:60px;text-align:center;line-height:1.25}.btn{padding:15px 21px;border:1px solid transparent}.btn-secondary{border-color:var(--line);background:rgba(255,255,255,.035);color:var(--text)}.btn-secondary:hover{border-color:rgba(85,224,176,.55);background:rgba(85,224,176,.07)}.hero-note{display:flex;align-items:center;gap:10px;margin-top:25px;color:#8fa4b9;font-size:13px}.hero-note span{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+    .media-frame{position:relative;padding:12px;border:1px solid rgba(160,198,230,.2);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02));box-shadow:0 30px 90px rgba(0,0,0,.35)}.media-frame:before{content:"";position:absolute;inset:12% -8% -8% 18%;z-index:-1;border-radius:50%;background:rgba(55,135,190,.22);filter:blur(55px)}.media-frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:15px;background:#101d2c}.media-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 5px 3px;color:#b7c8d9;font-size:12px}.live-dot{display:inline-flex;align-items:center;gap:7px}.live-dot:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
+    .trust-strip{border-block:1px solid var(--line);background:rgba(255,255,255,.018)}.trust-inner{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:23px 0;color:#9fb1c3;font-size:13px}.trust-inner strong{color:#e7f1fa;font-weight:700}.trust-items{display:flex;flex-wrap:wrap;gap:24px}.trust-items span:before{content:"✓";color:var(--mint);margin-right:8px;font-weight:800}
+    section.content-section{padding:90px 0}.section-head{max-width:650px;margin-bottom:42px}.section-head.center{text-align:center;margin-inline:auto}.section-head h2{font-size:clamp(31px,4vw,46px);margin:14px 0}.section-head p{color:var(--muted);font-size:17px;margin:0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{padding:27px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(20,42,66,.9),rgba(13,26,42,.9));min-height:220px;transition:transform .25s,border-color .25s}.feature-card:hover{transform:translateY(-5px);border-color:rgba(85,224,176,.42)}.feature-icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(85,224,176,.1);color:var(--mint);font-size:23px;margin-bottom:23px}.feature-card h3{font-size:21px;margin:0 0 10px}.feature-card p{color:var(--muted);font-size:15px;margin:0}
+    .compat{background:linear-gradient(180deg,rgba(18,40,62,.56),rgba(8,17,29,0))}.compat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.compat-card{display:flex;gap:20px;align-items:flex-start;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.compat-mark{flex:0 0 54px;height:54px;border-radius:15px;display:grid;place-items:center;background:rgba(98,169,255,.12);color:var(--blue);font-size:25px}.compat-card h3{font-size:21px;margin:2px 0 8px}.compat-card p{margin:0;color:var(--muted);font-size:15px}.compat-card small{display:block;margin-top:12px;color:var(--mint);font-weight:700}
+    .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}.step{padding:25px 24px;border-top:1px solid rgba(85,224,176,.45);background:linear-gradient(180deg,rgba(85,224,176,.055),transparent);counter-increment:step}.step:before{content:"0" counter(step);display:block;color:var(--mint);font:800 13px Manrope,sans-serif;letter-spacing:.12em;margin-bottom:22px}.step h3{font-size:20px;margin:0 0 9px}.step p{color:var(--muted);font-size:15px;margin:0}
+    .setup-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;padding:38px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(130deg,#122a42,#0d1a2a)}.setup-panel h2{font-size:clamp(28px,3vw,38px);margin:14px 0}.setup-panel p{color:var(--muted)}.setup-list{list-style:none;padding:0;margin:0;display:grid;gap:13px}.setup-list li{display:flex;gap:12px;color:#d5e1ec;font-size:15px}.setup-list li:before{content:"✓";flex:0 0 23px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:rgba(85,224,176,.12);color:var(--mint);font-weight:800}
+    .faq-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:50px}.faq-grid .section-head{margin:0}.faq-list{display:grid;gap:10px}.faq-list details{border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025);padding:17px 19px}.faq-list summary{cursor:pointer;list-style:none;font-weight:700;color:#eaf2fa}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:"+";float:right;color:var(--mint);font-size:20px}.faq-list details[open] summary:after{content:"−"}.faq-list p{margin:12px 0 0;color:var(--muted);font-size:14px}
+    .contact{padding:92px 0;background:radial-gradient(ellipse at 50% 0%,rgba(85,224,176,.22),transparent 55%),linear-gradient(135deg,#071522 0%,#102d35 52%,#071522 100%);border-top:1px solid rgba(85,224,176,.65);border-bottom:1px solid rgba(85,224,176,.65)}.contact-box{text-align:center;max-width:820px;margin:auto;background:#fff;border:3px solid #55e0b0;border-radius:25px;padding:48px 34px;box-shadow:0 0 0 7px rgba(85,224,176,.10),0 24px 70px rgba(0,0,0,.42)}.contact-box .eyebrow{color:#075b40;background:#d9f8eb;border:1px solid #8ce5c2;padding:9px 15px;border-radius:999px;font-size:13px}.contact-box h2{font-size:clamp(34px,4.8vw,52px);line-height:1.12;color:#08251b;margin:16px 0}.contact-box p{color:#365b4d;font-size:18px;line-height:1.6;margin:0 auto 30px;max-width:590px}.contact-box .btn-primary{background:#087a50;color:#fff;border:2px solid #075f3e;box-shadow:0 8px 0 #064b33,0 14px 28px rgba(0,0,0,.18);font-size:19px;font-weight:900;padding:20px 38px;border-radius:15px;min-width:min(100%,330px);min-height:66px}.contact-box .btn-primary:hover{background:#099761;transform:translateY(-3px)}.phone{display:block;color:#075b40;font-size:19px;font-weight:900;margin-top:25px;text-decoration:underline;text-underline-offset:5px}.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:11px;padding:17px 23px;border-radius:999px;background:#00a86b;color:#fff;text-decoration:none;font-size:16px;font-weight:900;border:3px solid #fff;box-shadow:0 0 0 4px rgba(0,168,107,.25),0 10px 32px rgba(0,0,0,.5)}.whatsapp-float:hover{background:#099761;transform:translateY(-3px)}.whatsapp-float svg{width:25px;height:25px;fill:currentColor}.site-footer{border-top:1px solid var(--line);padding:24px 0;color:#8195a9;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-links{display:flex;gap:18px}.footer-links a{color:#a9bacb;text-decoration:none}.footer-links a:hover{color:var(--mint)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:42px}.hero{padding:65px 0}.hero-copy{max-width:680px}.media-frame{max-width:760px}.faq-grid{grid-template-columns:1fr;gap:25px}.setup-panel{grid-template-columns:1fr;gap:18px}}
+    @media(max-width:700px){.contact{padding:48px 0}.contact-box{padding:32px 19px;border-radius:19px}.contact-box .btn-primary{width:100%;font-size:16px;padding:17px 14px}.whatsapp-float{right:13px;bottom:13px;padding:14px 18px;font-size:15px}.container{width:min(var(--max),calc(100% - 34px))}.nav{height:70px}.brand{min-width:0;min-height:54px;padding:5px 9px;border-radius:10px}.brand img{height:42px;max-width:165px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 22px 22px;background:#0b1827;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:16px}.nav-links.open{display:flex}.nav-links a{padding:6px 0}.nav-links .nav-cta{text-align:center}.hero{padding:53px 0 60px}h1{font-size:43px}.hero-copy{font-size:16px}.hero-actions{display:grid}.btn{width:100%;max-width:none;min-height:58px}.hero-actions .btn{max-width:none}.trust-inner{align-items:flex-start;flex-direction:column;gap:12px}.trust-items{gap:10px 18px}.content-section{padding:65px 0!important}.feature-grid,.compat-grid,.steps-grid{grid-template-columns:1fr}.feature-card{min-height:0}.compat-card{padding:21px;gap:15px}.setup-panel{padding:25px 21px}.footer-inner{flex-direction:column;text-align:center}.footer-links{flex-wrap:wrap;justify-content:center}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    .brand{background:transparent;box-shadow:none}.nav-links .nav-cta{color:#000}
+  </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="#" aria-label="GetMisoft, accueil"><img src="logo_complet.png" alt="GetMisoft"></a></div></header>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="GetMisoft, accueil"><img src="logo_complet.png" alt="GetMisoft"></a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#fonctionnalites">Fonctionnalités</a><a href="#compatibilite">Compatibilité</a><a href="#installation">Installation</a><a href="notice.html">Notice</a>
+      <a class="nav-cta" href="https://wa.me/212656898517?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20GetMisoft.">Nous contacter ↗</a>
+    </nav>
+  </div>
+</header>
 
 <main>
-<section class="wrap hero">
-<div>
-<h1>Pilotez votre maison en un clic.</h1>
-<p>Une Box et application mobile pour Telecommander vos volets roulants, vos prises et vos lampes connectées, depuis votre téléphone.</p>
-<div class="actions">
-<a class="btn dl" href="https://github.com/getmisoft/gmrts/releases/latest/download/gmrts.apk">Télécharger l'application</a>
-<a class="btn" href="https://wa.me/212656898517?text=Bonjour%2C%20je%20souhaite%20commander%20votre%20produit.">Commander sur WhatsApp</a>
-</div>
-</div>
-<video src="GMRTS_whatsapp.mp4" autoplay muted loop playsinline preload="metadata"></video>
-</section>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">La maison connectée, en toute simplicité</span>
+        <h1>Votre maison.<br><span>Vos télécommandes.</span><br>Un seul endroit.</h1>
+        <p class="hero-copy">Avec la box GMRTS et son application mobile, pilotez vos équipements compatibles depuis votre téléphone : volets roulants, portails et éclairages.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/getmisoft/gmrts/releases/latest/download/gmrts.apk">Télécharger l'application <span>↓</span></a>
+          <a class="btn btn-secondary" href="https://wa.me/212656898517?text=Bonjour%2C%20je%20souhaite%20commander%20votre%20produit.">Commander sur WhatsApp ↗</a>
+        </div>
+        <div class="hero-note"><span></span> Application Android · Configuration Wi-Fi 2,4 GHz</div>
+      </div>
+      <div class="media-frame reveal">
+        <video src="GMRTS_whatsapp.mp4" autoplay muted loop playsinline preload="metadata" controls aria-label="Présentation vidéo de GMRTS"></video>
+        <div class="media-caption"><span>Découvrez GMRTS en vidéo</span><span class="live-dot">Présentation du produit</span></div>
+      </div>
+    </div>
+  </section>
 
-<section class="wrap feats">
-<div><h3>Volets roulants</h3><p>Compatible avec plusieurs marques, dont Somfy RTS. Ouvrez, fermez ou arrêtez vos volets depuis l'application.</p></div>
-<div><h3>Prises et lampes</h3><p>Compatible avec Chacon DiO 1.0, la marque belge. Allumez et éteignez vos prises et vos lampes d'un geste.</p></div>
-<div><h3>Une seule application</h3><p>Tous vos équipements sont réunis dans une application mobile, sans changer d'appareil.</p></div>
-</section>
+  <div class="trust-strip">
+    <div class="container trust-inner"><strong>Une solution pour centraliser vos commandes</strong><div class="trust-items"><span>Volets roulants</span><span>Portails</span><span>Éclairages compatibles</span></div></div>
+  </div>
 
-<section class="wrap feats" id="telecharger" style="grid-template-columns:1fr;gap:12px">
-<h2 style="font-size:32px">Installer l'application sur Android</h2>
-<p>1. Appuyez sur « Télécharger l'application » et ouvrez le fichier gmrts.apk.<br>2. Si Android le demande, autorisez l'installation depuis ce navigateur.<br>3. Ouvrez l'application et ajoutez vos volets, prises et lampes.</p>
-<div><a class="btn dl" href="https://github.com/getmisoft/gmrts/releases/latest/download/gmrts.apk">Télécharger l'application</a></div>
-</section>
+  <section class="content-section" id="fonctionnalites">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">Une expérience simple</span><h2>Le contrôle au quotidien, sans complication.</h2><p>Retrouvez les commandes de vos équipements compatibles dans une seule application mobile.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card reveal"><div class="feature-icon">↕</div><h3>Volets roulants</h3><p>Ouvrez, fermez ou arrêtez vos volets compatibles depuis l'application GMRTS.</p></article>
+        <article class="feature-card reveal"><div class="feature-icon">⌂</div><h3>Portails</h3><p>Retrouvez les commandes d'ouverture et de fermeture de vos portails associés à la box.</p></article>
+        <article class="feature-card reveal"><div class="feature-icon">◉</div><h3>Prises et éclairages</h3><p>Allumez et éteignez les équipements compatibles Chacon DiO 1.0 depuis votre téléphone.</p></article>
+      </div>
+    </div>
+  </section>
 
-<section class="wrap feats" id="box" style="grid-template-columns:1fr;gap:12px">
-<h2 style="font-size:32px">Mettre en service la box</h2>
-<p>1. Branchez la box à son alimentation.<br>2. Ouvrez l'application et touchez « Suivant » : les réglages Wi-Fi du téléphone s'ouvrent.<br>3. Rejoignez le réseau « GetMisoft », puis revenez dans l'application.<br>4. Choisissez le Wi-Fi 2,4 GHz de votre routeur, saisissez son mot de passe, puis touchez « Enregistrer et se connecter ».<br>5. Scannez le QR code de la box, puis ajoutez vos volets, portails et éclairages.</p>
-<div><a class="btn dl" href="notice.html">Lire la notice complète</a></div>
-</section>
+  <section class="content-section compat" id="compatibilite">
+    <div class="container">
+      <div class="section-head reveal"><span class="eyebrow">Compatibilité</span><h2>Vos équipements compatibles, réunis.</h2><p>GMRTS prend en charge plusieurs types d'équipements radio. Vérifiez la compatibilité de votre installation avant commande.</p></div>
+      <div class="compat-grid">
+        <article class="compat-card reveal"><div class="compat-mark">⌁</div><div><h3>Somfy RTS</h3><p>Commande des volets roulants compatibles avec le protocole Somfy RTS.</p><small>Volets roulants</small></div></article>
+        <article class="compat-card reveal"><div class="compat-mark">◌</div><div><h3>Chacon DiO 1.0</h3><p>Commande des prises et lampes compatibles avec le protocole Chacon DiO 1.0.</p><small>Prises et éclairages</small></div></article>
+      </div>
+    </div>
+  </section>
 
-<section class="contact" id="contact">
-<div class="wrap">
-<h2>Une question ? Écrivez-nous.</h2>
-<p>Nous répondons directement sur WhatsApp, pour le prix, la livraison et l'installation.</p>
-<a class="btn" href="https://wa.me/212656898517?text=Bonjour%2C%20je%20souhaite%20commander%20votre%20produit.">Écrire sur WhatsApp</a>
-<small>+212 656 898 517</small>
-</div>
-</section>
+  <section class="content-section" id="installation">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">Mise en route</span><h2>Prêt à commencer en quelques étapes.</h2><p>La première configuration relie votre box au réseau Wi-Fi de votre maison.</p></div>
+      <div class="steps-grid">
+        <article class="step reveal"><h3>Branchez la box</h3><p>Alimentez votre box GMRTS et gardez votre téléphone à proximité.</p></article>
+        <article class="step reveal"><h3>Configurez le Wi-Fi</h3><p>Rejoignez le réseau « GetMisoft », puis sélectionnez le Wi-Fi 2,4 GHz de votre routeur dans l'application.</p></article>
+        <article class="step reveal"><h3>Scannez et ajoutez</h3><p>Scannez le QR code d'identification de la box, puis ajoutez vos télécommandes.</p></article>
+      </div>
+      <div class="setup-panel reveal" style="margin-top:34px">
+        <div><span class="eyebrow">Besoin d'aide ?</span><h2>Suivez la notice pas à pas.</h2><p>Retrouvez les étapes détaillées de configuration, les commandes, le partage des télécommandes et les solutions de dépannage.</p><a class="btn btn-primary" href="notice.html">Consulter la notice complète ↗</a></div>
+        <ul class="setup-list"><li>Première connexion de la box au Wi-Fi</li><li>Ajout et utilisation des télécommandes</li><li>Partage et import par QR code</li><li>Dépannage et informations de sécurité</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="questions">
+    <div class="container faq-grid">
+      <div class="section-head reveal"><span class="eyebrow">Questions fréquentes</span><h2>Les réponses essentielles.</h2><p>Quelques repères pour bien démarrer avec votre box GMRTS.</p></div>
+      <div class="faq-list reveal">
+        <details><summary>Quel réseau Wi-Fi faut-il utiliser ?</summary><p>La configuration de la box nécessite le réseau Wi-Fi 2,4 GHz de votre routeur.</p></details>
+        <details><summary>Pourquoi le réseau « GetMisoft » disparaît-il ?</summary><p>Ce réseau sert à configurer la box. Il se désactive une fois que la box rejoint le Wi-Fi de votre maison.</p></details>
+        <details><summary>Ajouter une télécommande suffit-il à associer un équipement ?</summary><p>Non. Ajouter une carte dans l'application ne configure pas à lui seul un nouvel équipement. L'équipement doit être associé à la box.</p></details>
+        <details><summary>Comment partager mes télécommandes ?</summary><p>Dans l'application, ouvrez Paramètres puis « Partager les télécommandes ». Le QR code contient des informations de commande : partagez-le uniquement avec une personne de confiance. Consultez la notice pour les détails.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container contact-box reveal">
+      <span class="eyebrow">Contact direct</span>
+      <h2>Parlons de votre installation.</h2>
+      <p>Une question sur le produit, le prix, la livraison ou l'installation ? Contactez-nous directement sur WhatsApp.</p>
+      <a class="btn btn-primary" href="https://wa.me/212656898517?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20GetMisoft.">Écrire sur WhatsApp ↗</a>
+      <a class="phone" href="tel:+212656898517">+212 656 898 517</a>
+    </div>
+  </section>
 </main>
 
-<footer>© 2026 Votre marque. Somfy et Chacon sont des marques de leurs propriétaires respectifs. Ce produit n'est pas affilié à ces marques.</footer>
-
+<footer class="site-footer"><div class="container footer-inner"><span>© 2026 GetMisoft. Tous droits réservés.</span><div class="footer-links"><a href="notice.html">Notice d'utilisation</a><a href="#contact">Contact</a></div><span>Somfy et Chacon sont des marques de leurs propriétaires respectifs. GetMisoft n'est pas affilié à ces marques.</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/212656898517?text=Bonjour%2C%20je%20souhaite%20contacter%20GetMisoft." target="_blank" rel="noopener" aria-label="Nous contacter sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.2 1.6 6L0 24l6.4-1.7a11.8 11.8 0 0 0 5.7 1.5h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.5-8.5ZM12.1 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 1 1 8.5 4.7Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.2 3.2c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg><span>Nous contacter</span></a>
+<script>
+  const toggle=document.querySelector('.menu-toggle');
+  const nav=document.querySelector('.nav-links');
+  toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';});
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}));
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
 </body>
 </html>
